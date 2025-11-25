@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About App – DocVault Orchid UI</title>
+
+<link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet"/>
+<link href="css/style.css" rel="stylesheet"/>
+
+<style>
+    :root {
+        --midnight-violet: #210b2c;
+        --velvet-orchid: #55286f;
+        --wisteria: #bc96e6;
+        --pink-orchid: #d8b4e2;
+        --petal-pink: #ae759f;
+    }
+
+    body {
+        background: #f7f2fb;
+        padding-bottom: 100px;
+        color: var(--midnight-violet);
+        font-family: "Segoe UI", sans-serif;
+        padding-top: 65px;
+    }
+
+    /* TOP BAR */
+    .topbar {
+        position: fixed;
+        top: 0; left: 0; right: 0;
+        height: 58px;
+        background: var(--velvet-orchid);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 18px;
+        z-index: 999;
+        box-shadow: 0 4px 18px rgba(33, 11, 44, 0.35);
+    }
+
+    .page-title {
+        color: var(--wisteria);
+        font-size: 20px;
+        font-weight: 600;
+    }
+
+    .top-icons a {
+        color: var(--wisteria);
+        font-size: 24px;
+        margin-left: 16px;
+        text-decoration: none;
+    }
+
+    /* HEADER */
+    .top-header {
+        background: linear-gradient(145deg, var(--pink-orchid), var(--wisteria));
+        padding: 26px 20px 90px;
+        border-bottom-left-radius: 40px;
+        border-bottom-right-radius: 40px;
+    }
+
+    .top-header h1 {
+        font-size: 26px;
+        font-weight: 700;
+    }
+
+    .top-header p {
+        opacity: 0.8;
+        font-size: 14px;
+        margin-top: 6px;
+    }
+
+    /* CONTENT */
+    .container {
+        margin-top: -50px;
+        padding: 0 20px;
+    }
+
+    .card {
+        background: white;
+        padding: 22px;
+        border-radius: 18px;
+        margin-bottom: 18px;
+        border: 1px solid #f0d9ff;
+        box-shadow: 0 6px 20px rgba(174,117,159,0.18);
+    }
+
+    .card h2 {
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 8px;
+        color: var(--velvet-orchid);
+    }
+
+    .card p {
+        font-size: 14px;
+        opacity: 0.75;
+        line-height: 1.45;
+    }
+
+    .feature {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 12px;
+    }
+
+    .feature i {
+        font-size: 22px;
+        color: var(--wisteria);
+    }
+
+    .feature span {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--midnight-violet);
+    }
+
+    /* NAVBAR */
+    .navbar {
+        position: fixed;
+        bottom: 0;
+        width: 100%;
+        height: 75px;
+        background: white;
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+        border-top: 2px solid #e6d2f4;
+    }
+
+    .nav-item {
+        text-align: center;
+        color: var(--velvet-orchid);
+        font-size: 12px;
+        flex: 1;
+        text-decoration: none;
+    }
+
+    .nav-item i {
+        font-size: 26px;
+        display: block;
+        margin-bottom: 4px;
+        color: var(--wisteria);
+    }
+</style>
+</head>
+
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+    <h2 class="page-title">About App</h2>
+
+    <div class="top-icons">
+        <a href="settings.html"><i class="ri-close-line"></i></a>
+    </div>
+</div>
+
+<!-- HEADER -->
+<div class="top-header">
+    <h1>About DocVault</h1>
+    <p>Your digital life — organized, protected, always with you.</p>
+</div>
+
+<div class="container">
+
+    <!-- ABOUT SECTION -->
+    <div class="card">
+        <h2>What is DocVault?</h2>
+        <p>
+            DocVault is a modern, secure and beautifully designed document manager
+            made to store your most important files — ID proofs, certificates, bills,
+            financial documents and much more — safely in one place.
+        </p>
+    </div>
+
+    <!-- FEATURES -->
+    <div class="card">
+        <h2>Key Features</h2>
+
+        <div class="feature">
+            <i class="ri-lock-2-line"></i>
+            <span>Local-only storage for privacy</span>
+        </div>
+
+        <div class="feature">
+            <i class="ri-wallet-3-line"></i>
+            <span>Built-in daily expense tracker</span>
+        </div>
+
+        <div class="feature">
+            <i class="ri-first-aid-kit-line"></i>
+            <span>Emergency info card</span>
+        </div>
+
+        <div class="feature">
+            <i class="ri-key-line"></i>
+            <span>PIN & biometric lock support</span>
+        </div>
+
+        <div class="feature">
+            <i class="ri-shield-star-line"></i>
+            <span>Optional encryption mode</span>
+        </div>
+    </div>
+
+    <!-- CREDITS -->
+    <div class="card">
+        <h2>App Creator</h2>
+        <p>Designed & developed by <strong>Atharva A</strong> at Synth Studio.</p>
+    </div>
+
+</div>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <a href="index.html" class="nav-item">
+        <i class="ri-home-5-line"></i>Home
+    </a>
+    <a href="documents.html" class="nav-item">
+        <i class="ri-folder-2-line"></i>Docs
+    </a>
+    <a href="expenses.html" class="nav-item">
+        <i class="ri-wallet-3-line"></i>Expenses
+    </a>
+    <a href="settings.html" class="nav-item">
+        <i class="ri-settings-3-line"></i>Settings
+    </a>
+</div>
+
+</body>
+</html>

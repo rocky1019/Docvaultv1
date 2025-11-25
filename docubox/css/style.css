@@ -1,0 +1,76 @@
+body {
+    padding-top: 70px !important;
+    padding-bottom: 95px !important;
+}
+
+/* REMOVE MOBILE BLUE HIGHLIGHT */
+* {
+    -webkit-tap-highlight-color: transparent;
+    outline: none;
+}
+
+/* REMOVE ALL SCROLLBARS */
+::-webkit-scrollbar {
+    display: none;
+}
+
+.doc-list {
+    scrollbar-width: none;
+}
+.doc-list::-webkit-scrollbar {
+    display: none;
+}
+
+/* PAGE FADE-IN */
+body {
+    animation: fadeIn .4s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.card, .quick-access, .category-card, .stat-box, .setting-item {
+    animation: slideUp .5s ease both;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+.nav-item:active {
+    transform: scale(0.92);
+    transition: transform 0.1s;
+}
+.fab:active {
+    transform: scale(0.88);
+    transition: transform 0.1s;
+}
+@media (hover:hover) {
+    .card, .category-card, .setting-item {
+        transition: box-shadow .3s ease;
+    }
+
+    .card:hover, .category-card:hover, .setting-item:hover {
+        box-shadow: 0 8px 24px rgba(188,150,230,0.32);
+    }
+}
+@keyframes fadeOut {
+    to {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+}

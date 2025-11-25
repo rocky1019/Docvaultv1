@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Emergency Info – Orchid UI</title>
+
+<link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet"/>
+<link href="css/style.css" rel="stylesheet"/>
+
+<style>
+    :root {
+        --midnight-violet: #210b2cff;
+        --velvet-orchid: #55286fff;
+        --wisteria: #bc96e6ff;
+        --pink-orchid: #d8b4e2ff;
+        --petal-pink: #ae759fff;
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Segoe UI', Arial, sans-serif;
+    }
+
+    body {
+        background: #f7f2fb;
+        padding-bottom: 100px;
+        color: var(--midnight-violet);
+        padding-top: 65px;
+        animation: fadeIn .4s ease;
+    }
+
+    /* TOP BAR */
+    .topbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 58px;
+        background: var(--velvet-orchid);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 18px;
+        z-index: 999;
+        box-shadow: 0 4px 18px rgba(33, 11, 44, 0.35);
+    }
+
+    .page-title {
+        color: var(--wisteria);
+        font-size: 20px;
+        font-weight: 600;
+    }
+
+    .top-icons a {
+        color: var(--wisteria);
+        font-size: 24px;
+        text-decoration: none;
+        margin-left: 16px;
+        transition: 0.15s;
+    }
+
+    .top-icons a:active { transform: scale(0.85); }
+
+    .top-icons .em-icon i {
+        color: #ff6ba2;
+        text-shadow: 0 0 10px rgba(255,107,162,0.35);
+    }
+
+    /* HEADER */
+    .top-header {
+        background: linear-gradient(145deg, var(--pink-orchid), var(--wisteria));
+        padding: 26px 20px 90px;
+        border-bottom-left-radius: 40px;
+        border-bottom-right-radius: 40px;
+        margin-top: 0;
+    }
+
+    .top-header h1 {
+        font-size: 28px;
+        font-weight: 700;
+    }
+
+    .top-header p {
+        margin-top: 6px;
+        font-size: 15px;
+        opacity: 0.85;
+    }
+
+    /* MAIN */
+    .container {
+        margin-top: -60px;
+        padding: 0 18px;
+    }
+
+    .card {
+        background: white;
+        padding: 20px;
+        border-radius: 18px;
+        margin-bottom: 22px;
+        box-shadow: 0 6px 20px rgba(174,117,159,0.15);
+    }
+
+    .card-title {
+        font-size: 18px;
+        font-weight: 600;
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        margin-bottom: 14px;
+    }
+
+    .card-title i {
+        font-size: 22px;
+        color: var(--wisteria);
+    }
+
+    .info-item {
+        margin-bottom: 10px;
+        font-size: 15px;
+    }
+
+    .info-label {
+        opacity: 0.6;
+        font-size: 13px;
+    }
+
+    /* CONTACT BUTTONS */
+    .contact {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: #f3e5fa;
+        padding: 14px;
+        border-radius: 14px;
+        margin-bottom: 12px;
+        border: 1px solid #e9d5f7;
+    }
+
+    .contact i {
+        font-size: 24px;
+        color: var(--velvet-orchid);
+    }
+
+    .call-btn {
+        background: var(--wisteria);
+        padding: 8px 14px;
+        border-radius: 10px;
+        font-size: 14px;
+        color: white;
+        text-decoration: none;
+    }
+
+    /* QUICK ACTIONS */
+    .quick-actions {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+        margin-top: 10px;
+    }
+
+    .action-btn {
+        background: #f4e9fa;
+        text-align: center;
+        padding: 18px 10px;
+        border-radius: 16px;
+        box-shadow: 0 3px 15px rgba(188,150,230,0.25);
+        border: 1px solid #eed7f8;
+        font-size: 13px;
+    }
+
+    .action-btn i {
+        display: block;
+        font-size: 26px;
+        margin-bottom: 6px;
+        color: var(--velvet-orchid);
+    }
+
+    /* NAVBAR */
+    .navbar {
+        position: fixed;
+        bottom: 0;
+        width: 100%;
+        height: 75px;
+        background: white;
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+        border-top: 2px solid #e6d2f4;
+    }
+
+.nav-item {
+    text-align: center;
+    color: var(--velvet-orchid);
+    font-size: 12px;
+    text-decoration: none;
+    flex: 1;
+}
+
+.nav-item i {
+    font-size: 26px;
+    display: block;
+    margin-bottom: 4px;
+    color: var(--wisteria);
+}
+
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(10px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+    <h2 class="page-title">Emergency Info</h2>
+
+    <div class="top-icons">
+        <a href="search.html"><i class="ri-search-line"></i></a>
+        <a href="emergency.html" class="em-icon"><i class="ri-first-aid-kit-line"></i></a>
+        <a href="settings.html"><i class="ri-settings-3-line"></i></a>
+    </div>
+</div>
+
+<!-- GRADIENT HEADER -->
+<div class="top-header">
+    <h1>Emergency Info</h1>
+    <p>Critical details at a glance</p>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="container">
+
+    <!-- MEDICAL PROFILE -->
+    <div class="card">
+        <div class="card-title"><i class="ri-health-book-line"></i>Medical Profile</div>
+
+        <div class="info-item"><span class="info-label">Blood Group</span><br>O+ Positive</div>
+        <div class="info-item"><span class="info-label">Allergies</span><br>None</div>
+        <div class="info-item"><span class="info-label">Conditions</span><br>None</div>
+        <div class="info-item"><span class="info-label">Medications</span><br>—</div>
+    </div>
+
+    <!-- EMERGENCY CONTACTS -->
+    <div class="card">
+        <div class="card-title"><i class="ri-phone-line"></i>Emergency Contacts</div>
+
+        <div class="contact">
+            <div>
+                <strong>Mom</strong><br>
+                <span class="info-label">Primary Contact</span>
+            </div>
+            <a href="tel:0000000000" class="call-btn">Call</a>
+        </div>
+
+        <div class="contact">
+            <div>
+                <strong>Dad</strong><br>
+                <span class="info-label">Secondary Contact</span>
+            </div>
+            <a href="tel:0000000000" class="call-btn">Call</a>
+        </div>
+    </div>
+
+    <!-- QUICK ACTIONS -->
+    <div class="card">
+        <div class="card-title"><i class="ri-flashlight-line"></i>Quick Actions</div>
+
+        <div class="quick-actions">
+            <div class="action-btn">
+                <i class="ri-hospital-line"></i>
+                Ambulance
+            </div>
+
+            <div class="action-btn">
+                <i class="ri-map-pin-line"></i>
+                Share Location
+            </div>
+
+            <div class="action-btn">
+                <i class="ri-id-card-line"></i>
+                Health Card
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- BOTTOM NAVBAR -->
+<div class="navbar">
+    <a href="index.html" class="nav-item"><i class="ri-home-5-line"></i>Home</a>
+    <a href="documents.html" class="nav-item"><i class="ri-folder-2-line"></i>Docs</a>
+    <a href="expenses.html" class="nav-item"><i class="ri-wallet-3-line"></i>Expenses</a>
+    <a href="settings.html" class="nav-item"><i class="ri-settings-3-line"></i>Settings</a>
+</div>
+<script>
+// =====================================
+// LOAD EMERGENCY DATA FROM LOCAL STORAGE
+// =====================================
+
+let emergency = JSON.parse(localStorage.getItem("emergencyInfo")) || {
+    blood: "Not set",
+    allergies: "Not set",
+    conditions: "Not set",
+    meds: "Not set",
+    contacts: [
+        { name: "Not set", phone: "" },
+        { name: "Not set", phone: "" }
+    ]
+};
+
+// -------------------------------
+// INSERT MEDICAL INFO INTO PAGE
+// -------------------------------
+document.querySelectorAll(".info-item")[0].innerHTML =
+    `<span class="info-label">Blood Group</span><br>${emergency.blood}`;
+
+document.querySelectorAll(".info-item")[1].innerHTML =
+    `<span class="info-label">Allergies</span><br>${emergency.allergies}`;
+
+document.querySelectorAll(".info-item")[2].innerHTML =
+    `<span class="info-label">Conditions</span><br>${emergency.conditions}`;
+
+document.querySelectorAll(".info-item")[3].innerHTML =
+    `<span class="info-label">Medications</span><br>${emergency.meds}`;
+
+
+// ------------------------------------
+// EMERGENCY CONTACTS (2 CONTACT CARDS)
+// ------------------------------------
+let contacts = emergency.contacts;
+
+let contactCards = document.querySelectorAll(".contact");
+
+contactCards[0].querySelector("strong").innerText = contacts[0].name;
+contactCards[0].querySelector(".call-btn").href = `tel:${contacts[0].phone}`;
+
+contactCards[1].querySelector("strong").innerText = contacts[1].name;
+contactCards[1].querySelector(".call-btn").href = `tel:${contacts[1].phone}`;
+
+
+// ------------------------------------
+// SAVE SAMPLE DATA WHEN EMPTY (OPTIONAL)
+// ------------------------------------
+if (!localStorage.getItem("emergencyInfo")) {
+    localStorage.setItem("emergencyInfo", JSON.stringify(emergency));
+}
+</script>
+<script type="module">
+import { auth } from "./js/firebase-init.js";
+import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+
+onAuthStateChanged(auth, (user) => {
+    if (!user) return; // Guest or not logged in
+
+    let profile = JSON.parse(localStorage.getItem("userProfile"));
+
+    // Update home header
+    const nameField = document.querySelector("h1");
+    if (nameField && profile?.name) {
+        nameField.innerHTML = `Welcome, ${profile.name} 👋`;
+    }
+});
+</script>
+
+</body>
+</html>

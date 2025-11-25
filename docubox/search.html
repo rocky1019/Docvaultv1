@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Search – Orchid UI</title>
+
+<link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet"/>
+<link href="css/style.css" rel="stylesheet"/>
+<style>
+    :root {
+        --midnight-violet: #210b2cff;
+        --velvet-orchid: #55286fff;
+        --wisteria: #bc96e6ff;
+        --pink-orchid: #d8b4e2ff;
+        --petal-pink: #ae759fff;
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Segoe UI', Arial, sans-serif;
+    }
+
+    body {
+        background: #f7f2fb;
+        padding-bottom: 100px;
+        color: var(--midnight-violet);
+        padding-top: 65px;
+        animation: fadeIn 0.4s ease;
+    }
+
+    /* TOP BAR */
+    .topbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 58px;
+        background: var(--velvet-orchid);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 18px;
+        z-index: 999;
+        box-shadow: 0 4px 18px rgba(33, 11, 44, 0.35);
+    }
+
+    .page-title {
+        color: var(--wisteria);
+        font-size: 20px;
+        font-weight: 600;
+    }
+
+    .top-icons a {
+        color: var(--wisteria);
+        font-size: 24px;
+        text-decoration: none;
+        margin-left: 16px;
+        transition: 0.15s;
+    }
+
+    .top-icons .em-icon i {
+        color: #ff6ba2;
+        text-shadow: 0 0 10px rgba(255, 107, 162, 0.35);
+    }
+
+    /* HEADER */
+    .top-header {
+        background: linear-gradient(145deg, var(--pink-orchid), var(--wisteria));
+        padding: 26px 20px 90px;
+        border-bottom-left-radius: 40px;
+        border-bottom-right-radius: 40px;
+    }
+
+    .top-header h1 {
+        font-size: 28px;
+        font-weight: 700;
+    }
+
+    .top-header p {
+        margin-top: 6px;
+        font-size: 15px;
+        opacity: 0.8;
+    }
+
+    /* MAIN */
+    .container {
+        margin-top: -60px;
+        padding: 0 18px;
+    }
+
+    /* SEARCH BOX */
+    .search-box {
+        background: white;
+        padding: 14px 18px;
+        border-radius: 16px;
+        box-shadow: 0 4px 15px rgba(188,150,230,0.18);
+        display: flex;
+        align-items: center;
+        margin-bottom: 22px;
+    }
+
+    .search-box i {
+        font-size: 22px;
+        color: var(--velvet-orchid);
+        margin-right: 10px;
+    }
+
+    .search-box input {
+        border: none;
+        outline: none;
+        width: 100%;
+        font-size: 15px;
+        background: transparent;
+        color: var(--midnight-violet);
+    }
+
+    /* SUBTITLES */
+    .subtitle {
+        font-size: 14px;
+        opacity: 0.65;
+        margin-bottom: 12px;
+    }
+
+    /* RECENT SEARCHES */
+    .recent-item {
+        background: white;
+        padding: 14px;
+        border-radius: 14px;
+        margin-bottom: 10px;
+        box-shadow: 0 3px 15px rgba(188,150,230,0.18);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .recent-item i {
+        color: var(--velvet-orchid);
+        font-size: 20px;
+    }
+
+    /* CATEGORY SUGGESTIONS */
+    .categories {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+        margin-top: 10px;
+    }
+
+    .cat {
+        background: #f4e9fa;
+        padding: 18px 10px;
+        text-align: center;
+        border-radius: 16px;
+        font-size: 13px;
+        box-shadow: 0 3px 15px rgba(188,150,230,0.25);
+        border: 1px solid #eed7f8;
+    }
+
+    .cat i {
+        display: block;
+        font-size: 26px;
+        margin-bottom: 6px;
+        color: var(--velvet-orchid);
+    }
+
+    /* NAVBAR */
+    .navbar {
+        position: fixed;
+        bottom: 0;
+        width: 100%;
+        height: 75px;
+        background: white;
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+        border-top: 2px solid #e6d2f4;
+    }
+
+    .nav-item {
+        text-align: center;
+        color: var(--velvet-orchid);
+        font-size: 12px;
+        text-decoration: none;
+        flex: 1;
+    }
+
+    .nav-item i {
+        font-size: 26px;
+        display: block;
+        margin-bottom: 4px;
+        color: var(--wisteria);
+    }
+
+    @keyframes fadeIn {
+        from {opacity: 0; transform: translateY(10px);}
+        to {opacity: 1; transform: translateY(0);}
+    }
+</style>
+
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+    <h2 class="page-title">Search</h2>
+
+    <div class="top-icons">
+        <a href="search.html"><i class="ri-search-line"></i></a>
+        <a href="emergency.html" class="em-icon"><i class="ri-first-aid-kit-line"></i></a>
+        <a href="settings.html"><i class="ri-settings-3-line"></i></a>
+    </div>
+</div>
+
+<!-- HEADER -->
+<div class="top-header">
+    <h1>Search</h1>
+    <p>Find your documents instantly</p>
+</div>
+
+<!-- CONTENT -->
+<div class="container">
+
+    <!-- SEARCH INPUT -->
+    <div class="search-box">
+        <i class="ri-search-line"></i>
+        <input type="text" placeholder="Search for Aadhaar, PAN, bills...">
+    </div>
+
+    <!-- RECENT SEARCHES -->
+    <p class="subtitle">Recent Searches</p>
+
+    <div class="recent-item">
+        Aadhaar Card
+        <i class="ri-clockwise-line"></i>
+    </div>
+
+    <div class="recent-item">
+        Insurance
+        <i class="ri-clockwise-line"></i>
+    </div>
+
+    <!-- SUGGESTED CATEGORIES -->
+    <p class="subtitle" style="margin-top: 18px;">Suggested Categories</p>
+
+    <div class="categories">
+        <div class="cat"><i class="ri-id-card-line"></i>ID Proofs</div>
+        <div class="cat"><i class="ri-file-list-2-line"></i>Bills</div>
+        <div class="cat"><i class="ri-wallet-3-line"></i>Finance</div>
+        <div class="cat"><i class="ri-book-3-line"></i>Education</div>
+        <div class="cat"><i class="ri-shield-check-line"></i>Insurance</div>
+        <div class="cat"><i class="ri-car-line"></i>Vehicle</div>
+    </div>
+
+</div>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <a href="index.html" class="nav-item"><i class="ri-home-5-line"></i>Home</a>
+    <a href="documents.html" class="nav-item"><i class="ri-folder-2-line"></i>Docs</a>
+    <a href="expenses.html" class="nav-item"><i class="ri-wallet-3-line"></i>Expenses</a>
+    <a href="settings.html" class="nav-item"><i class="ri-settings-3-line"></i>Settings</a>
+</div>
+<script type="module">
+import { auth } from "./js/firebase-init.js";
+import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+
+onAuthStateChanged(auth, (user) => {
+    if (!user) return; // Guest or not logged in
+
+    let profile = JSON.parse(localStorage.getItem("userProfile"));
+
+    // Update home header
+    const nameField = document.querySelector("h1");
+    if (nameField && profile?.name) {
+        nameField.innerHTML = `Welcome, ${profile.name} 👋`;
+    }
+});
+</script>
+
+</body>
+</html>

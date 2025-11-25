@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Add Expense – Orchid UI</title>
+
+<link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+<link href="css/style.css" rel="stylesheet"/>
+<style>
+    :root {
+        --midnight-violet: #210b2c;
+        --velvet-orchid: #55286f;
+        --wisteria: #bc96e6;
+        --pink-orchid: #d8b4e2;
+        --petal-pink: #ae759f;
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", sans-serif;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    ::-webkit-scrollbar { display: none; }
+
+    body {
+        background: #f7f2fb;
+        padding-bottom: 100px;
+        color: var(--midnight-violet);
+    }
+
+    /* HEADER */
+    .top-header {
+        background: linear-gradient(145deg, var(--pink-orchid), var(--wisteria));
+        padding: 26px 20px 90px;
+        border-bottom-left-radius: 40px;
+        border-bottom-right-radius: 40px;
+    }
+
+    .top-header h1 {
+        font-size: 26px;
+        font-weight: 700;
+    }
+
+    .top-header p {
+        opacity: 0.8;
+        margin-top: 6px;
+        font-size: 14px;
+    }
+
+    /* PAGE */
+    .container {
+        margin-top: -55px;
+        padding: 0 20px;
+    }
+
+    .card {
+        background: white;
+        padding: 22px;
+        border-radius: 22px;
+        box-shadow: 0 6px 18px rgba(174,117,159,0.15);
+        border: 1px solid #f0d9ff;
+    }
+
+    .card-title {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 18px;
+    }
+
+    .card-title i {
+        font-size: 22px;
+        color: var(--wisteria);
+    }
+
+    /* INPUTS */
+    .input-group {
+        margin-bottom: 18px;
+    }
+
+    .label {
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 6px;
+        display: block;
+    }
+
+    input, select, textarea {
+        width: 100%;
+        padding: 14px 16px;
+        border-radius: 14px;
+        border: 1.5px solid #e6d2f4;
+        font-size: 14px;
+        background: white;
+    }
+
+    textarea {
+        height: 90px;
+        resize: none;
+    }
+
+    /* BUTTON */
+    .btn-submit {
+        margin-top: 10px;
+        width: 100%;
+        padding: 16px;
+        background: var(--velvet-orchid);
+        color: white;
+        border-radius: 16px;
+        border: none;
+        font-size: 16px;
+        font-weight: 600;
+        box-shadow: 0 6px 18px rgba(85,40,111,0.25);
+        cursor: pointer;
+    }
+
+    /* NAVBAR */
+    .navbar {
+        position: fixed;
+        bottom: 0;
+        width: 100%;
+        height: 75px;
+        background: white;
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+        border-top: 2px solid #e6d2f4;
+    }
+
+    .nav-item {
+        text-align: center;
+        text-decoration: none;
+        color: var(--velvet-orchid);
+        flex: 1;
+        font-size: 12px;
+    }
+
+    .nav-item i {
+        font-size: 26px;
+        display: block;
+        margin-bottom: 4px;
+        color: var(--wisteria);
+    }
+    /* TOP BAR */
+.topbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 58px;
+background: var(--velvet-orchid);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 18px;
+    z-index: 999;
+    box-shadow: 0 4px 18px rgba(33, 11, 44, 0.35);
+}
+
+.page-title {
+    color: var(--wisteria);
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    margin: 0;
+}
+
+.top-icons a {
+    color: var(--wisteria);
+    font-size: 24px;
+    text-decoration: none;
+    margin-left: 16px;
+    transition: 0.15s;
+}
+
+.top-icons a:active {
+    transform: scale(0.85);
+}
+
+/* EMERGENCY ICON SPECIAL COLOR */
+.top-icons .em-icon i {
+    color: #ff6ba2;
+    text-shadow: 0 0 10px rgba(255, 107, 162, 0.35);
+}
+
+body {
+    padding-top: 68px; /* avoid overlap */
+}
+
+body {
+    padding-top: 65px;
+}
+</style>
+</head>
+
+<body>
+<!-- TOP BAR -->
+<div class="topbar">
+    <h2 class="page-title">Documents</h2>
+
+    <div class="top-icons">
+        <a href="search.html"><i class="ri-search-line"></i></a>
+        <a href="emergency.html" class="em-icon"><i class="ri-first-aid-kit-line"></i></a>
+        <a href="settings.html"><i class="ri-settings-3-line"></i></a>
+    </div>
+</div>
+<!-- HEADER -->
+<div class="top-header">
+    <h1>Add Expense</h1>
+    <p>Record your spending</p>
+</div>
+
+<!-- FORM -->
+<div class="container">
+    <div class="card">
+
+        <div class="card-title">
+            <i class="ri-wallet-3-line"></i>
+            New Expense
+        </div>
+
+        <div class="input-group">
+            <label class="label">Amount (₹)</label>
+            <input type="number" placeholder="e.g., 450">
+        </div>
+
+        <div class="input-group">
+            <label class="label">Category</label>
+            <select>
+                <option>Food & Drinks</option>
+                <option>Travel</option>
+                <option>Shopping</option>
+                <option>Education</option>
+                <option>Bills</option>
+                <option>Health</option>
+                <option>Entertainment</option>
+                <option>Other</option>
+            </select>
+        </div>
+
+        <div class="input-group">
+            <label class="label">Date</label>
+            <input type="date">
+        </div>
+
+        <div class="input-group">
+            <label class="label">Notes (optional)</label>
+            <textarea placeholder="Add details..."></textarea>
+        </div>
+
+        <button class="btn-submit">Save Expense</button>
+
+    </div>
+</div>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <a href="index.html" class="nav-item">
+        <i class="ri-home-5-line"></i>Home
+    </a>
+    <a href="documents.html" class="nav-item">
+        <i class="ri-folder-2-line"></i>Docs
+    </a>
+    <a href="expenses.html" class="nav-item">
+        <i class="ri-wallet-3-line"></i>Expenses
+    </a>
+    <a href="settings.html" class="nav-item">
+        <i class="ri-settings-3-line"></i>Settings
+    </a>
+</div>
+<script>
+const links = document.querySelectorAll("a.nav-item");
+links.forEach(link => {
+    link.addEventListener("click", (e) => {
+        e.preventDefault();
+        document.body.style.animation = "fadeOut .3s ease forwards";
+        setTimeout(() => {
+            window.location = link.href;
+        }, 250);
+    });
+});
+</script>
+<script type="module">
+import { auth } from "./js/firebase-init.js";
+import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+
+onAuthStateChanged(auth, (user) => {
+    if (!user) return; // Guest or not logged in
+
+    let profile = JSON.parse(localStorage.getItem("userProfile"));
+
+    // Update home header
+    const nameField = document.querySelector("h1");
+    if (nameField && profile?.name) {
+        nameField.innerHTML = `Welcome, ${profile.name} 👋`;
+    }
+});
+</script>
+
+</body>
+</html>

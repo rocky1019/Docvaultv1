@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign Up – DocVault</title>
+
+<link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet"/>
+<link href="css/style.css" rel="stylesheet"/>
+
+<style>
+    :root {
+        --midnight-violet: #210b2cff;
+        --velvet-orchid: #55286fff;
+        --wisteria: #bc96e6ff;
+        --pink-orchid: #d8b4e2ff;
+        --petal-pink: #ae759fff;
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", sans-serif;
+    }
+
+    body {
+        background: #f7f2fb;
+        color: var(--midnight-violet);
+        padding-bottom: 80px;
+    }
+
+    /* HEADER */
+    .top-header {
+        background: linear-gradient(145deg, var(--pink-orchid), var(--wisteria));
+        padding: 36px 22px 120px;
+        border-bottom-left-radius: 40px;
+        border-bottom-right-radius: 40px;
+        text-align: left;
+    }
+
+    .top-header h1 {
+        font-size: 28px;
+        font-weight: 800;
+    }
+
+    .top-header p {
+        margin-top: 6px;
+        font-size: 14px;
+        opacity: 0.75;
+    }
+
+    /* SIGNUP FORM */
+    .container {
+        margin-top: -70px;
+        padding: 0 20px;
+    }
+
+    .signup-box {
+        background: white;
+        padding: 22px;
+        border-radius: 20px;
+        box-shadow: 0 6px 20px rgba(174,117,159,0.2);
+        border: 1px solid #f0d9ff;
+    }
+
+    .signup-title {
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 14px;
+        text-align: left;
+    }
+
+    input {
+        width: 100%;
+        padding: 14px;
+        margin-top: 14px;
+        border: 1px solid #e0c9f7;
+        border-radius: 14px;
+        background: #faf7ff;
+        font-size: 15px;
+        outline: none;
+    }
+
+    button {
+        width: 100%;
+        padding: 14px;
+        margin-top: 18px;
+        border-radius: 14px;
+        border: none;
+        background: var(--velvet-orchid);
+        color: white;
+        font-weight: 700;
+        font-size: 16px;
+        box-shadow: 0 4px 12px rgba(85,40,111,0.25);
+        cursor: pointer;
+    }
+
+    .small {
+        text-align: center;
+        margin-top: 10px;
+        font-size: 14px;
+    }
+
+    .small a {
+        color: var(--velvet-orchid);
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    .error {
+        margin-top: 10px;
+        color: red;
+        font-size: 14px;
+        text-align: center;
+        min-height: 20px;
+    }
+
+    /* INFO SECTION BELOW FORM */
+    .info-section {
+        margin-top: 30px;
+    }
+
+    .info-title {
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 12px;
+    }
+
+    .feature-list {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .feature {
+        background: white;
+        border-radius: 16px;
+        padding: 14px;
+        border: 1px solid #f0d9ff;
+        box-shadow: 0 3px 14px rgba(188,150,230,0.18);
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .feature i {
+        font-size: 26px;
+        color: var(--wisteria);
+        min-width: 26px;
+    }
+
+    .feature p {
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER SECTION -->
+<div class="top-header">
+    <h1>Create Account</h1>
+    <p>Start your secure Orchid-powered vault</p>
+</div>
+
+<!-- SIGNUP FORM -->
+<div class="container">
+
+    <div class="signup-box">
+
+        <div class="signup-title">Sign Up</div>
+
+        <input id="signupName" type="text" placeholder="Full Name" />
+        <input id="signupEmail" type="email" placeholder="Email" />
+        <input id="signupPassword" type="password" placeholder="Password" />
+
+        <button id="signupBtn">Create Account</button>
+
+        <div id="signupError" class="error"></div>
+
+        <div class="small">
+            Already have an account? <a href="login.html">Login here</a>
+        </div>
+
+    </div>
+
+    <!-- INFO + FEATURES BELOW FORM -->
+    <div class="info-section">
+        <div class="info-title">Why DocVault?</div>
+
+        <div class="feature-list">
+
+            <div class="feature">
+                <i class="ri-shield-check-line"></i>
+                <p>Bank-level privacy & offline document safety</p>
+            </div>
+
+            <div class="feature">
+                <i class="ri-folder-2-line"></i>
+                <p>Organize Aadhaar, PAN, bills & IDs beautifully</p>
+            </div>
+
+            <div class="feature">
+                <i class="ri-first-aid-kit-line"></i>
+                <p>Emergency page for medical & family contacts</p>
+            </div>
+
+            <div class="feature">
+                <i class="ri-wallet-3-line"></i>
+                <p>Track expenses with a clean Orchid dashboard</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- FIREBASE AUTH -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+import { getAuth, createUserWithEmailAndPassword }
+from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+
+const firebaseConfig = {
+    apiKey: "AIzaSyCLaq8PZ0ZY2PDmxUidsepqjIkuwdc0n0g",
+    authDomain: "docvault-ef578.firebaseapp.com",
+    projectId: "docvault-ef578",
+    storageBucket: "docvault-ef578.firebasestorage.app",
+    messagingSenderId: "963744842128",
+    appId: "1:963744842128:web:37ff4720173139e0b83315"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+document.getElementById("signupBtn").onclick = async () => {
+    const name = document.getElementById("signupName").value;
+    const email = document.getElementById("signupEmail").value;
+    const pass = document.getElementById("signupPassword").value;
+    const errorBox = document.getElementById("signupError");
+
+    errorBox.textContent = "";
+
+    try {
+        await createUserWithEmailAndPassword(auth, email, pass);
+
+        // Save basic info
+        localStorage.setItem("userName", name);
+        localStorage.setItem("userEmail", email);
+
+        window.location.href = "index.html";
+    } catch (err) {
+        errorBox.textContent = err.message;
+    }
+};
+</script>
+<script type="module">
+import { auth } from "./js/firebase-init.js";
+import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+
+onAuthStateChanged(auth, (user) => {
+    if (user) {
+        // Already logged in → Go home
+        window.location.href = "index.html";
+    }
+});
+</script>
+<script>
+// If user logged in before → skip login page
+const savedEmail = localStorage.getItem("userEmail");
+
+if (savedEmail) {
+    window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>
