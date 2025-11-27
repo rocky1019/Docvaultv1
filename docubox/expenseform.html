@@ -196,13 +196,65 @@ body {
 body {
     padding-top: 65px;
 }
+/* COMING SOON MODAL */
+.coming-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(33, 11, 44, 0.55);
+    backdrop-filter: blur(4px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 999999;
+}
+
+.coming-box {
+    background: white;
+    width: 80%;
+    max-width: 350px;
+    padding: 24px;
+    text-align: center;
+    border-radius: 20px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    border: 1px solid #f0d9ff;
+}
+
+.coming-box h1 {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: var(--velvet-orchid);
+}
+
+.coming-box p {
+    opacity: 0.7;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.back-btn-home {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 14px;
+    background: var(--velvet-orchid);
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 5px 14px rgba(85,40,111,0.25);
+}
+
 </style>
 </head>
 
 <body>
 <!-- TOP BAR -->
 <div class="topbar">
-    <h2 class="page-title">Documents</h2>
+    <h2 class="page-title">Expense Form </h2>
 
     <div class="top-icons">
         <a href="search.html"><i class="ri-search-line"></i></a>
@@ -301,6 +353,28 @@ onAuthStateChanged(auth, (user) => {
         nameField.innerHTML = `Welcome, ${profile.name} 👋`;
     }
 });
+</script>
+<!-- COMING SOON MODAL -->
+<div id="comingModal" class="coming-overlay">
+    <div class="coming-box">
+        <h1><i class="ri-time-line"></i> Coming Soon</h1>
+        <p>This feature is currently under development.</p>
+
+        <button id="backHome" class="back-btn-home">
+            <i class="ri-home-5-line"></i> Back to Home
+        </button>
+    </div>
+</div>
+<script>
+// OPEN MODAL ON SAVE EXPENSE
+document.querySelector(".btn-submit").onclick = () => {
+    document.getElementById("comingModal").style.display = "flex";
+};
+
+// GO BACK HOME
+document.getElementById("backHome").onclick = () => {
+    window.location = "index.html";
+};
 </script>
 
 </body>

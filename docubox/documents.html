@@ -274,6 +274,8 @@ const iconMap = {
    LOAD DOCUMENTS
 ---------------------------- */
 let docs = JSON.parse(localStorage.getItem("docs")) || [];
+docs.sort((a,b)=>b.id-a.id); // newest first
+
 
 const listContainer = document.getElementById("docList");
 
@@ -313,9 +315,10 @@ renderDocs();
    OPEN DOCUMENT DETAILS
 ---------------------------- */
 function openDoc(index){
-    localStorage.setItem("openDocIndex", index);
-    window.location = "documentview.html";
+    const id = docs[index].id;
+    window.location = "documentview.html?id=" + id;
 }
+
 
 /* ----------------------------
    CATEGORY FILTER
